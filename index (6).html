@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>League Scrapbook – Your fantasy league’s whole history, in one place</title>
+<meta name="description" content="Connect your Sleeper league and get power rankings, head-to-head records, live playoff odds, lineup efficiency, player stats and a record book. Free for Sleeper leagues. Built for the league group chat.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f4ee;--ink:#14201a;--mu:#5d6b63;--turf:#0e3b2c;--turf2:#17553f;--flag:#f2c230;--line:#d9d6ca;--card:#fff;--win:#1f9d5c;--loss:#d6453d;
+--hd:"Archivo","Arial Narrow",Impact,sans-serif;--bd:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--paper:#0c1511;--ink:#eef2ec;--mu:#9bab9f;--line:#24352c;--card:#14221b;--turf:#0a2a1f}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--bd)}
+h1,h2,h3{font-family:var(--hd);font-stretch:85%;line-height:1.02;margin:0;letter-spacing:-.01em}
+a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--hd);font-weight:800;font-stretch:80%;font-size:21px;text-decoration:none}.logo i{font-style:normal;color:var(--win)}
+header nav{display:flex;gap:22px;align-items:center;font-size:15px}header nav a{text-decoration:none;color:var(--mu)}header nav a:hover{color:var(--ink)}
+.btn{display:inline-block;padding:14px 22px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+.b1{background:var(--turf);color:#fff;border-color:var(--turf)}.b2{background:transparent;color:var(--ink)}
+.sm{padding:9px 15px;font-size:14px}
+.hero{padding:72px 0 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(46px,7vw,86px);font-weight:900}
+.hero p{font-size:20px;color:var(--mu);max-width:30em;margin:22px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}.fine{font-size:14px;color:var(--mu);margin-top:16px}
+/* mock windows */
+.win{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(14,59,44,.45)}
+.bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);align-items:center;font-size:12px;color:var(--mu)}
+.bar b{width:9px;height:9px;border-radius:50%;background:var(--line)}.bar span{margin-left:8px}
+.pad{padding:16px}.row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.row:last-child{border:0}
+.row em{font-style:normal;font-weight:800;width:20px;color:var(--mu)}.row .n{flex:1;font-weight:600}.row .v{font-variant-numeric:tabular-nums;color:var(--mu)}
+.meter{height:8px;border-radius:4px;background:var(--line);flex:0 0 90px;overflow:hidden}.meter i{display:block;height:100%;background:var(--win)}
+.chip{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:5px;font-size:11px;font-weight:800;color:#fff;margin-right:3px}
+.W{background:var(--win)}.L{background:var(--loss)}
+.hero .win{transform:rotate(1.6deg)}
+.stats{display:flex;gap:34px;flex-wrap:wrap;padding:26px 0 8px;color:var(--mu);font-size:15px}.stats b{display:block;font-family:var(--hd);font-size:30px;color:var(--ink);font-stretch:85%}
+section{padding:84px 0}h2{font-size:clamp(34px,4.6vw,54px);font-weight:900;max-width:15em}
+.lead{color:var(--mu);max-width:36em;margin:14px 0 0}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:64px}
+.feat:nth-of-type(even) .txt{order:2}.feat h3{font-size:34px;font-weight:800}.feat p{color:var(--mu);margin:12px 0 0;max-width:28em}
+.more{background:var(--turf);color:#fff}.more h2{color:#fff}.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:34px}.fc{border:1px solid #ffffff2e;border-radius:12px;padding:16px}.fc h3{font-size:20px;color:#fff;font-weight:800}.fc p{margin:6px 0 0;font-size:14px;line-height:1.45;color:#cfe3d8}.tabs{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
+.tabs span{border:1px solid #ffffff44;border-radius:999px;padding:7px 15px;font-size:15px}
+.faq{max-width:760px}details{border-bottom:1px solid var(--line);padding:16px 0}summary{font-weight:700;cursor:pointer}details p{color:var(--mu);margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mu);font-size:14px}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){.hero,.feat{grid-template-columns:1fr;gap:30px}.feat:nth-of-type(even) .txt{order:0}header nav a.hide{display:none}.hero .win{transform:none}section{padding:60px 0}}
+@media(prefers-reduced-motion:no-preference){.hero .win{animation:in .7s ease-out both}@keyframes in{from{opacity:0;transform:translateY(18px) rotate(1.6deg)}}}
+</style></head><body>
+<header><div class="wrap"><a class="logo" href="#top">League<i>Scrapbook</i></a>
+<nav><a class="hide" href="#features">Features</a><a class="hide" href="#all">All pages</a><a class="hide" href="#faq">FAQ</a><a class="btn b1 sm" href="app.html">Open League Scrapbook</a></nav></div></header>
+
+<main id="top"><div class="wrap">
+<div class="hero"><div>
+<h1>Every season your league has ever played. One page.</h1>
+<p>Connect your Sleeper league and get power rankings, head-to-head records, live playoff odds, lineup efficiency and a record book. All of it ready for the group chat.</p>
+<div class="cta"><a class="btn b1" href="app.html">Open League Scrapbook</a><a class="btn b2" href="#features">See what’s inside</a></div>
+<div class="fine">Free for Sleeper leagues. No account needed.</div></div>
+<div class="win"><div class="bar"><b></b><b></b><b></b><span>Power rankings</span></div><div class="pad">
+<div class="row"><em>1</em><span class="n">Dynasty Dave</span><span class="meter"><i style="width:94%"></i></span><span class="v">12-2</span></div>
+<div class="row"><em>2</em><span class="n">Sunday Scaries</span><span class="meter"><i style="width:81%"></i></span><span class="v">10-4</span></div>
+<div class="row"><em>3</em><span class="n">Waiver Wire Wizards</span><span class="meter"><i style="width:67%"></i></span><span class="v">8-6</span></div>
+<div class="row"><em>4</em><span class="n">Fourth &amp; Long</span><span class="meter"><i style="width:48%"></i></span><span class="v">6-8</span></div>
+<div class="row"><em>5</em><span class="n">The Last Place Trophy</span><span class="meter"><i style="width:21%"></i></span><span class="v">2-12</span></div></div></div></div>
+<div class="stats"><div><b>46</b>stat pages</div><div><b>All</b>seasons, auto-imported</div><div><b>1 step</b>enter your Sleeper name</div></div></div>
+
+<section id="features"><div class="wrap"><h2>Settle every argument with the receipts</h2>
+<p class="lead">Previews below use sample league data. Your own league fills in the moment you connect it.</p>
+
+<div class="feat"><div class="txt"><h3>Head-to-head, all time</h3><p>Pick any two managers and see who really owns the rivalry, including points for and against.</p></div>
+<div class="win"><div class="bar"><b></b><b></b><b></b><span>Head-to-head</span></div><div class="pad">
+<div class="row"><span class="n">Dave vs. Sam</span><span class="v">11-6</span></div>
+<div class="row"><span class="n">Last five</span><span><span class="chip W">W</span><span class="chip W">W</span><span class="chip L">L</span><span class="chip W">W</span><span class="chip L">L</span></span></div>
+<div class="row"><span class="n">Points for</span><span class="v">1,742 – 1,655</span></div>
+<div class="row"><span class="n">Biggest blowout</span><span class="v">2023 Wk 9, by 61.4</span></div></div></div></div>
+
+<div class="feat"><div class="txt"><h3>Streaks, records and bragging rights</h3><p>Longest win streaks, worst losing skids, highest scores and the record book every league wants to argue over.</p></div>
+<div class="win"><div class="bar"><b></b><b></b><b></b><span>Record book</span></div><div class="pad">
+<div class="row"><span class="n">Longest win streak</span><span class="v">Dave, 9 games</span></div>
+<div class="row"><span class="n">Highest score</span><span class="v">Sam, 211.8</span></div>
+<div class="row"><span class="n">Most titles</span><span class="v">Dave, 3</span></div>
+<div class="row"><span class="n">Current streak</span><span><span class="chip L">L</span><span class="chip L">L</span><span class="chip L">L</span></span></div></div></div></div>
+
+<div class="feat"><div class="txt"><h3>Playoff history and What-If scenarios</h3><p>See who is in, who is out and what has to happen next. Replay old seasons with different rules.</p></div>
+<div class="win"><div class="bar"><b></b><b></b><b></b><span>Playoff odds</span></div><div class="pad">
+<div class="row"><span class="n">Dynasty Dave</span><span class="meter"><i style="width:99%"></i></span><span class="v">99%</span></div>
+<div class="row"><span class="n">Sunday Scaries</span><span class="meter"><i style="width:88%"></i></span><span class="v">88%</span></div>
+<div class="row"><span class="n">Waiver Wire Wizards</span><span class="meter"><i style="width:43%"></i></span><span class="v">43%</span></div>
+<div class="row"><span class="n">Fourth &amp; Long</span><span class="meter"><i style="width:9%"></i></span><span class="v">9%</span></div></div></div></div>
+<div class="feat"><div class="txt"><h3>A live Playoff Hub</h3><p>Every seed, matchup, bracket and long shot, simulated 4,000 times. Scores refresh on their own while the games are on.</p></div>
+<div class="win"><div class="bar"><b></b><b></b><b></b><span>Playoff Hub</span></div><div class="pad">
+<div class="row"><span class="n">Dynasty Dave</span><span class="meter"><i style="width:38%"></i></span><span class="v">38% title</span></div>
+<div class="row"><span class="n">Sunday Scaries</span><span class="meter"><i style="width:27%"></i></span><span class="v">27% title</span></div>
+<div class="row"><span class="n">Waiver Wire Wizards</span><span class="meter"><i style="width:14%"></i></span><span class="v">14% title</span></div>
+<div class="row"><span class="n">Live now</span><span class="v">Dave 87.4 – 79.2 Sam</span></div></div></div></div>
+
+<div class="feat"><div class="txt"><h3>Lineup IQ and the Player Lab</h3><p>See who left points on the bench, which draft picks paid off and which players carried your roster all year.</p></div>
+<div class="win"><div class="bar"><b></b><b></b><b></b><span>Lineup IQ</span></div><div class="pad">
+<div class="row"><span class="n">Dynasty Dave</span><span class="meter"><i style="width:96%"></i></span><span class="v">96%</span></div>
+<div class="row"><span class="n">Sunday Scaries</span><span class="meter"><i style="width:91%"></i></span><span class="v">91%</span></div>
+<div class="row"><span class="n">Waiver Wire Wizards</span><span class="meter"><i style="width:84%"></i></span><span class="v">84%</span></div>
+<div class="row"><span class="n">Fourth &amp; Long</span><span class="meter"><i style="width:72%"></i></span><span class="v">72%</span></div></div></div></div>
+</div></section>
+
+<section class="more" id="all"><div class="wrap"><h2>All 46 pages, free for every Sleeper league</h2>
+<p class="lead" style="color:#cfe3d8">Every feature in the app, no add-ons.</p><div class="fg"><div class="fc"><h3>Home</h3><p>Your league dashboard: standings, champions and headline numbers.</p></div><div class="fc"><h3>Playoffs</h3><p>Playoff history and brackets for every season.</p></div><div class="fc"><h3>Scenarios</h3><p>The scenario machine: see what has to happen to get in.</p></div><div class="fc"><h3>Weekly</h3><p>Week-by-week results and recaps.</p></div><div class="fc"><h3>Power</h3><p>Power rankings, updated every week.</p></div><div class="fc"><h3>Storylines</h3><p>The stories your league’s results are telling.</p></div><div class="fc"><h3>Charts</h3><p>Scoring, consistency and trend charts.</p></div><div class="fc"><h3>All-Play</h3><p>Luck check: your record if you played everyone every week.</p></div><div class="fc"><h3>Streaks</h3><p>Longest win and loss streaks, plus current runs.</p></div><div class="fc"><h3>Greatest Games</h3><p>Every game graded A+ to F for stakes, drama and closeness.</p></div><div class="fc"><h3>Awards</h3><p>Season awards, including consistency awards.</p></div><div class="fc"><h3>Transactions</h3><p>Trades and waiver moves, all in one list.</p></div><div class="fc"><h3>Draft</h3><p>Draft boards and draft-day what-ifs.</p></div><div class="fc"><h3>Toilet Bowl</h3><p>Bottom-of-the-league standings and watch.</p></div><div class="fc"><h3>🦋 Butterfly</h3><p>The butterfly effect: how one change ripples through a season.</p></div><div class="fc"><h3>Head-to-head</h3><p>All-time records between any two managers.</p></div><div class="fc"><h3>🎯 Faced</h3><p>Opponent-by-opponent breakdowns for every manager.</p></div><div class="fc"><h3>Profiles</h3><p>A profile page for each manager.</p></div><div class="fc"><h3>What-If</h3><p>Change a result and see how things would have ended.</p></div><div class="fc"><h3>All-time</h3><p>All-time standings across every season.</p></div><div class="fc"><h3>Record Book</h3><p>The records everyone argues over.</p></div><div class="fc"><h3>Eras</h3><p>Top rivalries and the eras of your league.</p></div><div class="fc"><h3>Hall of Fame</h3><p>The all-time greats: titles, MVPs and playoff wins.</p></div><div class="fc"><h3>Player Hall of Fame</h3><p>The best players ever to land on your rosters.</p></div><div class="fc"><h3>Command Center</h3><p>Your league’s front door: season pulse, trophy case and a launchpad to every page.</p></div><div class="fc"><h3>Playoff Hub</h3><p>Every seed, matchup and long shot, simulated 4,000 times, with live scores.</p></div><div class="fc"><h3>Draft Team</h3><p>Your draft-day roster and playoff bracket.</p></div><div class="fc"><h3>Manager Cards</h3><p>A card for every manager, with an archetype, average, ceiling and floor.</p></div><div class="fc"><h3>Pulse</h3><p>League scoring by week, a scoring heat calendar and the dynasty map.</p></div><div class="fc"><h3>Bump &amp; Race</h3><p>The standings bump chart, cumulative points race and scoring ridgeline.</p></div><div class="fc"><h3>Box Plots</h3><p>Score box plots for every manager, plus a luck map and trophy room.</p></div><div class="fc"><h3>Skill vs Luck</h3><p>Skill versus schedule bubbles and Pythagorean luck.</p></div><div class="fc"><h3>Draft Board</h3><p>The draft board, hit rate by pick and the first six rounds by position.</p></div><div class="fc"><h3>Lineup IQ</h3><p>How much of your possible points you actually started, by manager and position.</p></div><div class="fc"><h3>Player Lab</h3><p>Player search, career points leaders and roster DNA.</p></div><div class="fc"><h3>Position Map</h3><p>Where each team’s points come from, plus the kings of every position.</p></div><div class="fc"><h3>Player Value</h3><p>Points over position average: value creators and value drains.</p></div><div class="fc"><h3>Boom &amp; Bust</h3><p>Which starters boom, which ones bust, by position.</p></div><div class="fc"><h3>Roster Heatmap</h3><p>A heatmap of every roster’s scoring.</p></div><div class="fc"><h3>Player Compare</h3><p>Compare two players start by start and season by season.</p></div><div class="fc"><h3>Highlight Reel</h3><p>Monster games, the star of each week, goose eggs and the players who carried a team.</p></div><div class="fc"><h3>Player Web</h3><p>How players move between managers, and how concentrated the star power is.</p></div><div class="fc"><h3>Fight Night</h3><p>Pick two managers, size up the matchup and generate the trash talk.</p></div><div class="fc"><h3>Lab</h3><p>Build your own GOAT ranking, a score calculator, season replay and a league fact machine.</p></div><div class="fc"><h3>Arcade</h3><p>Higher or Lower, Guess the manager and other league trivia games.</p></div><div class="fc"><h3>Manager mapper</h3><p>Link usernames across seasons so history stays clean.</p></div></div><div class="tabs"><span>Press / or ⌘K to jump to any page</span><span>Neon, Paper and Pitch themes</span><span>Loads live from Sleeper</span></div></div></section>
+
+<section id="start"><div class="wrap"><h2>Free for every Sleeper league</h2>
+<p class="lead">No account, no plans and no checkout. Enter your Sleeper username or league ID and every page opens right away.</p>
+<div class="cta" style="margin-top:28px"><a class="btn b1" href="app.html">Open League Scrapbook</a></div></div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap faq"><h2 style="margin-bottom:22px">Questions</h2>
+<details><summary>Is it really free?</summary><p>Yes. League Scrapbook is free for Sleeper leagues right now, with every page included. There are no accounts, plans or payments.</p></details>
+<details><summary>Which platforms work?</summary><p>Sleeper leagues. Enter your Sleeper username or league ID.</p></details>
+<details><summary>Do I need to log in?</summary><p>No. There is no account or login. Enter your Sleeper username or league ID and your league loads.</p></details>
+<details><summary>How are the playoff odds worked out?</summary><p>Your league’s real standings and remaining schedule are simulated 4,000 times, and the Playoff Hub shows how often each team lands each seed and wins the title.</p></details>
+<details><summary>Does it update during the season?</summary><p>Yes. Everything loads live from Sleeper whenever you open the app, and the Playoff Hub refreshes live scores on its own while games are on.</p></details>
+<details><summary>Can my whole league use it?</summary><p>Yes. Share the link with your league and everyone can look up the same history.</p></details></div></section></main>
+<footer><div class="wrap"><span>© League Scrapbook</span><span>Unofficial fan tool. Not affiliated with Sleeper or the NFL.</span></div></footer>
+</body></html>
